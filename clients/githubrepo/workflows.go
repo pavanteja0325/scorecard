@@ -55,7 +55,7 @@ func (handler *workflowsHandler) listSuccessfulWorkflowRuns(filename string) ([]
 func (handler *workflowsHandler) listDefaultBranchWorkflowRuns(limit int) ([]clients.WorkflowRun, error) {
 	branch := handler.repourl.defaultBranch
 	if branch == "" {
-		return nil, fmt.Errorf("Default Branch name is empty")
+		return nil, fmt.Errorf("%w: default branch name is empty", clients.ErrUnsupportedFeature)
 	}
 
 	workflowRuns, _, err := handler.client.Actions.ListRepositoryWorkflowRuns(
