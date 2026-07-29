@@ -14,6 +14,8 @@
 package evaluation
 
 import (
+	"errors"
+	"fmt"
 	"testing"
 
 	"github.com/ossf/scorecard/v5/checker"
@@ -323,6 +325,7 @@ func TestCITests(t *testing.T) {
 				},
 			},
 			result: scut.TestReturn{
+				Error: fmt.Errorf("%w: invalid probe results", errors.New("internal error")),
 				Score: checker.InconclusiveResultScore,
 			},
 		},
