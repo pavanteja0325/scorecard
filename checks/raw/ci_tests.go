@@ -82,5 +82,16 @@ func CITests(c clients.RepoClient) (checker.CITestData, error) {
 		})
 	}
 
-	return checker.CITestData{CIInfo: infos}, nil
+	defaultBranchRuns, err := c.ListDefaultBranchWorkflowRuns(30)
+	if err != nil {
+		return checker.CITestData{}, sce.WithMessage(
+			sce.ErrScorecardInternal,
+			fmt.Sprintf("Client.ListDefaultBranchWorkflowRuns: %v", err),
+		)
+	}
+
+	return checker.CITestData{
+		CIInfo:            infos,
+		DefaultBranchRuns: defaultBranchRuns,
+	}, nil
 }
