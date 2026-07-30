@@ -36,14 +36,16 @@ import (
 //	No        | True                | 5
 //	No        | False               | 0
 //	No        | NotApplicable       | 0
+
+var errInvalidProbeResults = sce.WithMessage(sce.ErrScorecardInternal, "invalid probe results")
+
 func CITests(name string, findings []finding.Finding, dl checker.DetailLogger) checker.CheckResult {
 	expectedProbes := []string{
 		pipelineReliability.Probe,
 		testsRunInCI.Probe,
 	}
 	if !finding.UniqueProbesEqual(findings, expectedProbes) {
-		e := sce.WithMessage(sce.ErrScorecardInternal, "invalid probe results")
-		return checker.CreateRuntimeErrorResult(name, e)
+		return checker.CreateRuntimeErrorResult(name, errInvalidProbeResults)
 	}
 
 	// Partition findings by probe.
