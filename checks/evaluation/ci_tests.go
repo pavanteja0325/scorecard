@@ -28,7 +28,7 @@ import (
 //
 // Scoring table:
 //
-//	PRs exist | pipelineReliability | Score
+//	CIs exist | pipelineReliability | Score
 //	----------+---------------------+--------------------------------
 //	Yes       | True                | 10
 //	Yes       | False               | proportional from testsRunInCI
