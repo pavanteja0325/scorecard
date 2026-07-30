@@ -1,5 +1,3 @@
-// impl.go
-
 // Copyright 2023 OpenSSF Scorecard Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,9 +28,7 @@ import (
 	"github.com/ossf/scorecard/v5/probes/internal/utils/uerror"
 )
 
-func init() {
-	probes.MustRegister(Probe, Run, []checknames.CheckName{checknames.CITests})
-}
+func init() { probes.MustRegister(Probe, Run, []checknames.CheckName{checknames.CITests}) }
 
 //go:embed *.yml
 var fs embed.FS

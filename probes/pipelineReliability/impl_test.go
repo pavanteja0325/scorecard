@@ -1,5 +1,3 @@
-// impl_test.go
-
 // Copyright 2023 OpenSSF Scorecard Authors
 //
 // Licensed under the Apache License, Version 2.0 (the "License");

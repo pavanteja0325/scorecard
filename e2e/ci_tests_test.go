@@ -46,7 +46,7 @@ var _ = Describe("E2E TEST:"+checks.CheckCITests, func() {
 			}
 			expected := scut.TestReturn{
 				Error:         nil,
-				Score:         checker.InconclusiveResultScore,
+				Score:         checker.MinResultScore,
 				NumberOfWarn:  0,
 				NumberOfInfo:  0,
 				NumberOfDebug: 0,
@@ -70,7 +70,7 @@ var _ = Describe("E2E TEST:"+checks.CheckCITests, func() {
 			}
 			expected := scut.TestReturn{
 				Error:         nil,
-				Score:         checker.InconclusiveResultScore,
+				Score:         checker.MinResultScore,
 				NumberOfWarn:  0,
 				NumberOfInfo:  0,
 				NumberOfDebug: 0,
@@ -95,9 +95,9 @@ var _ = Describe("E2E TEST:"+checks.CheckCITests, func() {
 			expected := scut.TestReturn{
 				Error:         nil,
 				Score:         checker.MinResultScore,
-				NumberOfWarn:  0,
+				NumberOfWarn:  13,
 				NumberOfInfo:  0,
-				NumberOfDebug: 12,
+				NumberOfDebug: 0,
 			}
 			result := checks.CITests(&req)
 			scut.ValidateTestReturn(GinkgoTB(), "CI tests run", &expected, &result, &dl)
