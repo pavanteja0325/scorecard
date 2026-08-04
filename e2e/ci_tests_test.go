@@ -103,6 +103,30 @@ var _ = Describe("E2E TEST:"+checks.CheckCITests, func() {
 			scut.ValidateTestReturn(GinkgoTB(), "CI tests run", &expected, &result, &dl)
 			Expect(repoClient.Close()).Should(BeNil())
 		})
+		It("Should return score 5 for no PRs but reliable default-branch pipeline", func() {
+			dl := scut.TestDetailLogger{}
+			repo, err := githubrepo.MakeGithubRepo("lidge-jun/opencodex")
+			Expect(err).Should(BeNil())
+			repoClient := githubrepo.CreateGithubRepoClient(context.Background(), logger)
+			err = repoClient.InitRepo(repo, "f9b9440c551e3d7f3e2041098caa2ee4de57698e", 0)
+			Expect(err).Should(BeNil())
+			req := checker.CheckRequest{
+				Ctx:        context.Background(),
+				RepoClient: repoClient,
+				Repo:       repo,
+				Dlogger:    &dl,
+			}
+			expected := scut.TestReturn{
+				Error:         nil,
+				Score:         5,
+				NumberOfWarn:  0,
+				NumberOfInfo:  0,
+				NumberOfDebug: 1,
+			}
+			result := checks.CITests(&req)
+			scut.ValidateTestReturn(GinkgoTB(), "CI tests - score 5 no PRs reliable pipeline", &expected, &result, &dl)
+			Expect(repoClient.Close()).Should(BeNil())
+		})
 		It("Should return use of CI tests at commit - GitLab", func() {
 			skipIfTokenIsNot(gitlabPATTokenType, "GitLab only")
 
